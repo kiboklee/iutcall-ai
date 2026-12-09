@@ -372,12 +372,13 @@ function completeRequest(info){
   voiceStep('done');
 
   const doneShare = $('#doneShare');
-  if (doneShare) doneShare.onclick = () => openSendShare(buildShareText('생활도움 부탁', [
-    ['무엇을', info.what || '생활도움 부탁'],
-    ['언제', info.when || '오늘 오후'],
-    ['예상 요금', won(info.fee || 0) + ((info.goods) ? ' + 실비 ' + won(info.goods) : '')],
-    ['도우미', (info.helper || '김미숙') + ' 님']
-  ]));
+  if (doneShare) doneShare.onclick = () => openSendShare({
+    item: info.what || '생활도움 부탁',
+    when: info.when || '오늘 오후',
+    memo: '생활도움 접수',
+    fee: won(info.fee || 0) + ((info.goods) ? ' + 실비 ' + won(info.goods) : ''),
+    helper: (info.helper || '김미숙') + ' 님'
+  });
 
   setTimeout(() => {
     if (!steps[1]) return;
@@ -450,7 +451,13 @@ function openService(id){
       note: s.companion
         ? '도우미가 집 앞으로 마중 나가요. 출발·도착 사진과 위치를 보호자(딸)에게 보내 드려요.'
         : '보호자(딸)에게 접수 알림을 보냈어요. 도우미가 출발하면 다시 알려 드릴게요.',
-      share: true
+      shareInfo: {
+        item: s.name,
+        when,
+        memo: memo || (s.companion ? '집 앞 마중 · 함께 이동' : ''),
+        fee: won(s.price) + ' + 실비',
+        helper: helper + ' 님 (안심검증)'
+      }
     });
     updateOngoing(s.name, helper + ' 도우미 · 송현동 420m', '20분');
   };
@@ -516,16 +523,15 @@ function rentRequest(it, days){
       <span class="avatar" aria-hidden="true">${esc(it.owner.slice(0, 1))}</span>
       <div><b>${esc(it.owner)}</b><p>답장을 기다리는 중…</p></div>
     </div>
-    <button class="btn-ghost wide" type="button" id="rentShare" style="margin-bottom:10px">📤 시범 접수 — 문자·카톡으로 보내기</button>
+    <button class="btn-ghost wide" type="button" id="rentShare" style="margin-bottom:10px">📤 시범 접수 — 카톡·문자로 보내기</button>
     <button class="btn-ghost wide" type="button" data-close>확인</button>
   `;
-  $('#rentShare').onclick = () => openSendShare(buildShareText('물건 대여 신청', [
-    ['물건', it.name],
-    ['기간', days + '일'],
-    ['금액', won(total)],
-    ['보증금', it.deposit ? won(it.deposit) + ' (반납 시 돌려받음)' : '없음'],
-    ['만날 곳', '송현동 1층 현관']
-  ]));
+  $('#rentShare').onclick = () => openSendShare({
+    item: '물건 대여 — ' + it.name,
+    when: days + '일',
+    memo: it.deposit ? '보증금 ' + won(it.deposit) + ' (반납 시 돌려받음)' : '보증금 없음',
+    fee: won(total)
+  });
   setTimeout(() => {
     const box = $('#ownerMsg');
     if (box) box.querySelector('p').textContent = '네, 좋아요! 오늘 저녁 7시에 1층 현관에서 만나요 😊';
@@ -533,7 +539,7 @@ function rentRequest(it, days){
 }
 
 /* ---------------- 성공 시트 ---------------- */
-function showSuccess({ icon = '✅', title, sub, rows = [], note = '', share = false }){
+function showSuccess({ icon = '✅', title, sub, rows = [], note = '', shareInfo = null }){
   $('#okBody').innerHTML = `
     <div class="ok-head">
       <div class="ok-ico" aria-hidden="true">${icon}</div>
@@ -544,45 +550,69 @@ function showSuccess({ icon = '✅', title, sub, rows = [], note = '', share = f
       ${rows.map(([k, v]) => `<div class="ok-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
     </div>
     ${note ? `<p class="ok-note">${esc(note)}</p>` : ''}
-    ${share ? `<button class="btn-ghost wide" type="button" id="okShare" style="margin-bottom:10px">📤 시범 접수 — 문자·카톡으로 보내기</button>` : ''}
+    ${shareInfo ? `<button class="btn-ghost wide" type="button" id="okShare" style="margin-bottom:10px">📤 시범 접수 — 카톡·문자로 보내기</button>` : ''}
     <button class="btn-primary wide" type="button" data-close>확인</button>
   `;
   openSheet('okSheet');
   const shareBtn = $('#okShare');
-  if (shareBtn) shareBtn.onclick = () => openSendShare(buildShareText(title, rows, sub));
+  if (shareBtn) shareBtn.onclick = () => openSendShare(shareInfo);
 }
 
-/* ---------------- 시범 접수: 요약·복사·공유 ---------------- */
-function buildShareText(title, rows, sub){
-  const lines = ['[내비서 AI 시범 접수]'];
-  if (title) lines.push(title + (sub ? ` · ${sub}` : ''));
-  (rows || []).forEach(([k, v]) => lines.push(`${k}: ${v}`));
+/* ---------------- 시범 접수: 성함·연락처 · 요약 복사·공유 ---------------- */
+const sendState = { info: null };
+
+function buildShareText(info){
+  const i = info || {};
+  const lines = ['[내비서 AI 시범 접수]', ''];
+  lines.push('항목: ' + (i.item || '시범 접수'));
+  lines.push('성함: ' + (i.name || '(미기재)'));
+  lines.push('연락처: ' + (i.phone || '(미기재)'));
+  lines.push('날짜/메모: ' + ([i.when, i.memo].filter(Boolean).join(' · ') || '(미기재)'));
+  if (i.fee) lines.push('예상 요금: ' + i.fee);
+  if (i.helper) lines.push('도우미: ' + i.helper);
   lines.push('');
   lines.push('※ 시범 운영 접수입니다. 도우미 배정 전에 연락드릴게요.');
   return lines.join('\n');
 }
 
-function openSendShare(text){
-  const box = $('#sendText');
-  box.value = text;
-  box.scrollTop = 0;
+function refreshSendText(){
+  const text = buildShareText(Object.assign({}, sendState.info, {
+    name: $('#sendName').value.trim(),
+    phone: $('#sendPhone').value.trim()
+  }));
+  $('#sendText').value = text;
   $('#sendSms').setAttribute('href', 'sms:?body=' + encodeURIComponent(text));
+  return text;
+}
+
+function openSendShare(info){
+  sendState.info = info;
+  $('#sendName').value = '';
+  $('#sendPhone').value = '';
+  refreshSendText();
   openSheet('sendSheet');
 
+  $('#sendName').oninput = refreshSendText;
+  $('#sendPhone').oninput = refreshSendText;
+
+  const box = $('#sendText');
+
   $('#sendCopy').onclick = async () => {
+    const text = $('#sendText').value;
     try{
       await navigator.clipboard.writeText(text);
-      toast('복사했어요. 카톡·문자에 붙여넣어 주세요');
+      toast('복사했어요. 카톡·문자에 붙여넣어 보내세요');
     }catch(e){
       box.removeAttribute('readonly');
       box.select();
-      try { document.execCommand('copy'); toast('복사했어요. 카톡·문자에 붙여넣어 주세요'); }
-      catch(err){ toast('길게 눌러 직접 복사해 주세요'); }
+      try { document.execCommand('copy'); toast('복사했어요. 카톡·문자에 붙여넣어 보내세요'); }
+      catch(err){ toast('글상자를 길게 눌러 직접 복사해 주세요'); }
       box.setAttribute('readonly', '');
     }
   };
 
   $('#sendShare').onclick = async () => {
+    const text = $('#sendText').value;
     if (navigator.share){
       try{ await navigator.share({ title: '내비서 AI 시범 접수', text }); }catch(e){ /* 사용자가 취소 */ }
     } else {

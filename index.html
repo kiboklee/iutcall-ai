@@ -17,7 +17,7 @@
 <meta property="og:title" content="내비서 AI — 말 한마디로 부르는 동네 이웃">
 <meta property="og:description" content="생활도움·안심대행·동네 물건 대여·가족 안심 리포트. 내비서 AI 시제품 웹앱.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css?v=20261209h">
+<link rel="stylesheet" href="styles.css?v=20261209i">
 </head>
 <body>
 
@@ -460,7 +460,7 @@
         <li><b>④ 동행 서비스</b><span>산책·영화·시장·병원 동행 중 하나를 골라 접수하는 화면</span></li>
         <li><b>⑤ 동네 물건 대여</b><span>휠체어 하루 3,000원, 이웃에게 신청하는 화면</span></li>
         <li><b>⑥ 가족 안심 리포트</b><span>보호자 폰에 사진·영수증·위치가 도착하는 화면으로 마무리</span></li>
-        <li><b>⑦ 시범 접수 보내기</b><span>접수 화면의 “문자·카톡으로 보내기”를 눌러 요약 복사·공유를 보여 주기</span></li>
+        <li><b>⑦ 시범 접수 보내기</b><span>접수 화면에서 성함·연락처를 적고 “카톡·문자로 보내기”로 요약을 복사·공유</span></li>
       </ol>
       <p class="sheet-note">글씨가 작으면 오른쪽 위 <b>가</b> 버튼으로 크게 키울 수 있어요.</p>
     </div>
@@ -551,7 +551,7 @@
           <span>💌 딸(보호자)에게 알림을 보냈어요</span>
           <span>🧾 끝나면 사진·영수증이 자동으로 가요</span>
         </div>
-        <button class="btn-ghost wide" type="button" id="doneShare" style="margin-bottom:10px">📤 시범 접수 — 문자·카톡으로 보내기</button>
+        <button class="btn-ghost wide" type="button" id="doneShare" style="margin-bottom:10px">📤 시범 접수 — 카톡·문자로 보내기</button>
         <button class="btn-primary wide" type="button" data-done-close>확인</button>
       </div>
     </div>
@@ -596,17 +596,26 @@
     <div class="sheet-backdrop" data-close></div>
     <div class="sheet">
       <div class="grab" aria-hidden="true"></div>
-      <h2 id="sendTitle">시범 접수 — 이 내용 보내기</h2>
-      <p class="sheet-sub">아래 내용을 그대로 보내면 바로 접수돼요. 보낼 곳(보호자·운영자)은 보내실 때 직접 고르시면 됩니다.</p>
+      <h2 id="sendTitle">시범 접수 — 신청 내용 보내기</h2>
+      <p class="sheet-sub">성함과 연락처는 선택이에요. 적어 주시면 운영자가 바로 연락드릴 수 있어요.</p>
+
+      <div class="send-form">
+        <label for="sendName">성함</label>
+        <input id="sendName" type="text" placeholder="예) 홍길동" autocomplete="name">
+        <label for="sendPhone">연락처 (선택 · 비공개)</label>
+        <input id="sendPhone" type="tel" inputmode="tel" placeholder="예) 010-0000-0000" autocomplete="tel">
+      </div>
+
+      <div class="send-preview-head"><b>보낼 내용</b><span>입력하는 대로 정리돼요</span></div>
       <textarea class="send-box" id="sendText" rows="10" readonly aria-label="접수 내용 요약"></textarea>
       <div class="send-btns">
-        <button class="btn-primary wide" type="button" id="sendCopy">📋 복사하기 (카톡·문자에 붙여넣기)</button>
+        <button class="btn-primary wide" type="button" id="sendCopy">📋 카톡·문자로 보내기 (복사)</button>
         <div class="send-row">
           <a class="btn-ghost" id="sendSms" href="sms:?body=">✉️ 문자로 보내기</a>
           <button class="btn-ghost" type="button" id="sendShare">📤 공유하기</button>
         </div>
       </div>
-      <p class="sheet-note">전화번호·주소 같은 개인정보는 이 화면에 담지 않아요. 보낼 곳은 보내실 때 직접 고르시면 됩니다.</p>
+      <p class="sheet-note">입력한 성함·연락처는 이 화면에서만 쓰고 어디에도 저장하지 않아요. 보낼 곳(보호자·운영자)은 보내실 때 직접 고르시면 됩니다.</p>
     </div>
   </div>
 
@@ -623,6 +632,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="app.js?v=20261209g"></script>
+<script src="app.js?v=20261209i"></script>
 </body>
 </html>
