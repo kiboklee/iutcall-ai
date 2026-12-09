@@ -12,12 +12,12 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------------- 시연용 데이터 ---------------- */
 const SERVICES = [
-  { id:'grocery', icon:'🛒', name:'장보기·마트 심부름', desc:'우유, 계란, 채소… 필요한 것만 사다 드려요', price:8000, unit:'1건', time:'약 40분', tag:'가장 많이 찾아요', warm:true, goods:'물품 실비 별도(보통 1~2만 원)' },
-  { id:'pharm', icon:'💊', name:'약국·처방약 받아오기', desc:'처방전 사진만 주시면 약국에서 받아 드려요', price:6000, unit:'1건', time:'약 25분', goods:'약값은 영수증 그대로' },
-  { id:'hospital', icon:'🏥', name:'병원 동행', desc:'접수·수납·진료실 안내까지 함께 가요', price:45000, unit:'3시간', time:'3시간', tag:'보호자 안심', warm:true, goods:'교통비·비급여 본인 부담' },
-  { id:'office', icon:'🏛️', name:'관공서 서류 대행', desc:'주민센터·등본·인감 등 서류를 대신 받아 와요', price:15000, unit:'1건', time:'약 1시간', goods:'수수료·증명서 발급비 별도' },
-  { id:'meal', icon:'🍲', name:'반찬·식사 챙김', desc:'따뜻한 반찬과 죽을 사다 드려요', price:12000, unit:'1건', time:'약 40분', goods:'음식값 실비 별도' },
-  { id:'repair', icon:'💡', name:'생활 수리·전등 교체', desc:'전등, 수도꼭지, 문고리 간단 수리', price:20000, unit:'1건', time:'약 1시간', goods:'부품값 별도(영수증 첨부)' }
+  { id:'grocery', icon:'🛒', name:'장보기·마트 심부름', desc:'우유, 계란, 채소… 필요한 것만 사다 드려요', price:8000, unit:'1건', time:'약 40분', tag:'가장 많이 찾아요', warm:true, group:'장보기', goods:'물품 실비 별도(보통 1~2만 원)' },
+  { id:'pharm', icon:'💊', name:'약국·처방약 받아오기', desc:'처방전 사진만 주시면 약국에서 받아 드려요', price:6000, unit:'1건', time:'약 25분', group:'장보기', goods:'약값은 영수증 그대로' },
+  { id:'hospital', icon:'🏥', name:'병원 동행', desc:'접수·수납·진료실 안내까지 함께 가요', price:45000, unit:'3시간', time:'3시간', tag:'보호자 안심', warm:true, group:'병원', goods:'교통비·비급여 본인 부담' },
+  { id:'office', icon:'🏛️', name:'관공서 서류 대행', desc:'주민센터·등본·인감 등 서류를 대신 받아 와요', price:15000, unit:'1건', time:'약 1시간', group:'서류', goods:'수수료·증명서 발급비 별도' },
+  { id:'meal', icon:'🍲', name:'반찬·식사 챙김', desc:'따뜻한 반찬과 죽을 사다 드려요', price:12000, unit:'1건', time:'약 40분', group:'장보기', goods:'음식값 실비 별도' },
+  { id:'repair', icon:'💡', name:'생활 수리·전등 교체', desc:'전등, 수도꼭지, 문고리 간단 수리', price:20000, unit:'1건', time:'약 1시간', group:'집안일', goods:'부품값 별도(영수증 첨부)' }
 ];
 
 const ITEMS = [
@@ -556,8 +556,9 @@ function renderPast(){
 }
 
 /* ---------------- 생활도움 목록 ---------------- */
-function renderServices(){
-  $('#svcList').innerHTML = SERVICES.map(s => `
+function renderServices(group = '전체'){
+  const list = group === '전체' ? SERVICES : SERVICES.filter(s => s.group === group);
+  $('#svcList').innerHTML = list.map(s => `
     <button class="svc-card" type="button" data-service="${s.id}">
       <span class="svc-ico" aria-hidden="true">${s.icon}</span>
       <span class="svc-txt">
@@ -719,11 +720,11 @@ function bind(){
     };
   });
 
-  $$('#screen-help .filter-line .chip').forEach(c => {
+  $$('#svcFilters .chip').forEach(c => {
     c.onclick = () => {
-      $$('#screen-help .filter-line .chip').forEach(x => x.classList.remove('on'));
+      $$('#svcFilters .chip').forEach(x => x.classList.remove('on'));
       c.classList.add('on');
-      toast(c.textContent.trim() === '전체' ? '전체 도움을 보여 드려요' : c.textContent.trim() + ' 도움만 보여 드려요');
+      renderServices(c.dataset.group);
     };
   });
 

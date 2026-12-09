@@ -17,7 +17,7 @@
 <meta property="og:title" content="이웃콜 AI — 말 한마디로 부르는 동네 이웃">
 <meta property="og:description" content="생활도움·안심대행·동네 물건 대여·가족 안심 리포트. 이웃콜 AI 시제품 웹앱.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css?v=20261209c">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
 
@@ -141,12 +141,12 @@
     </header>
 
     <div class="page">
-      <div class="filter-line">
-        <span class="chip on">전체</span>
-        <span class="chip">장보기</span>
-        <span class="chip">병원</span>
-        <span class="chip">서류</span>
-        <span class="chip">집안일</span>
+      <div class="filter-line" id="svcFilters">
+        <button class="chip on" type="button" data-group="전체">전체</button>
+        <button class="chip" type="button" data-group="장보기">장보기</button>
+        <button class="chip" type="button" data-group="병원">병원</button>
+        <button class="chip" type="button" data-group="서류">서류</button>
+        <button class="chip" type="button" data-group="집안일">집안일</button>
       </div>
 
       <div class="svc-list" id="svcList"><!-- JS --></div>
@@ -525,6 +525,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="app.js?v=20261209c"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>
