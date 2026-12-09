@@ -597,6 +597,20 @@ function openSendShare(info){
 
   const box = $('#sendText');
 
+  const copyText = (text) => {
+    try{
+      navigator.clipboard.writeText(text).catch(() => {});
+      return true;
+    }catch(e){
+      box.removeAttribute('readonly');
+      box.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+      box.setAttribute('readonly', '');
+      return ok;
+    }
+  };
+
   $('#sendCopy').onclick = async () => {
     const text = $('#sendText').value;
     try{
@@ -609,6 +623,11 @@ function openSendShare(info){
       catch(err){ toast('글상자를 길게 눌러 직접 복사해 주세요'); }
       box.setAttribute('readonly', '');
     }
+  };
+
+  $('#sendKakao').onclick = () => {
+    copyText($('#sendText').value);
+    toast('접수 내용을 복사했어요. 채널 채팅창에 붙여넣어 보내 주세요');
   };
 
   $('#sendShare').onclick = async () => {
