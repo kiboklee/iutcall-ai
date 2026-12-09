@@ -104,9 +104,10 @@ function cycleTextSize(){
 }
 
 /* ---------------- 시연용 접수 현황 ---------------- */
-function updateOngoing(title, helper, eta){
+function updateOngoing(title, helper, eta, icon){
   const card = $('#ongoingCard');
   if (!card) return;
+  if (icon){ const ic = $('.ongoing-ico', card); if (ic) ic.textContent = icon; }
   $('.ongoing-txt b', card).textContent = title;
   $('.ongoing-txt small', card).textContent = helper;
   $('.eta-pill', card).textContent = eta;
@@ -390,7 +391,7 @@ function completeRequest(info){
     steps[2].classList.add('on');
   }, 2600);
 
-  updateOngoing(info.what || '생활도움 부탁', (info.helper || '김미숙') + ' 도우미 · 송현동 420m', (info.eta || '18분'));
+  updateOngoing(info.what || '생활도움 부탁', (info.helper || '김미숙') + ' 도우미 · 송현동 420m', (info.eta || '18분'), (CAT[info.cat] || {}).icon);
   $('#ongoingCount').textContent = '1건';
 }
 
@@ -458,7 +459,7 @@ function openService(id){
         helper: helper + ' 님 (안심검증)'
       }
     });
-    updateOngoing(s.name, helper + ' 도우미 · 송현동 420m', '20분');
+    updateOngoing(s.name, helper + ' 도우미 · 송현동 420m', '20분', s.icon);
   };
 }
 
@@ -671,7 +672,7 @@ function renderPast(){
         ],
         note: '전에 도와드린 도우미에게 먼저 부탁드려요. 보호자에게도 알림을 보냈습니다.'
       });
-      updateOngoing(p.title, p.helper + ' 도우미 · 단골 배정', '15분');
+      updateOngoing(p.title, p.helper + ' 도우미 · 단골 배정', '15분', '🔄');
     };
   });
 }
@@ -773,7 +774,7 @@ function endCall(){
     ],
     note: '보호자(딸)에게 접수 알림을 보냈어요.'
   });
-  updateOngoing('장보기 — 감기약·우유', '김미숙 도우미 · 송현동 420m', '20분');
+  updateOngoing('장보기 — 감기약·우유', '김미숙 도우미 · 송현동 420m', '20분', '🛒');
 }
 
 /* ---------------- 이벤트 연결 ---------------- */
