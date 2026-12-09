@@ -17,7 +17,7 @@
 <meta property="og:title" content="내비서 AI — 말 한마디로 부르는 동네 이웃">
 <meta property="og:description" content="생활도움·안심대행·동네 물건 대여·가족 안심 리포트. 내비서 AI 시제품 웹앱.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css?v=20261209f">
+<link rel="stylesheet" href="styles.css?v=20261209g">
 </head>
 <body>
 
@@ -82,6 +82,15 @@
         <span class="big-arrow" aria-hidden="true">›</span>
       </button>
 
+      <button class="big-btn big-companion" type="button" data-go="companion">
+        <span class="big-ico" aria-hidden="true">🤝</span>
+        <span class="big-txt">
+          <b>동행 서비스</b>
+          <small>산책·영화·시장·병원, 같이 가 드려요</small>
+        </span>
+        <span class="big-arrow" aria-hidden="true">›</span>
+      </button>
+
       <button class="big-btn big-again" type="button" data-sheet="pastSheet">
         <span class="big-ico" aria-hidden="true">🔄</span>
         <span class="big-txt">
@@ -99,8 +108,10 @@
     <div class="quick-grid">
       <button class="quick" type="button" data-service="grocery"><span aria-hidden="true">🛒</span>장보기</button>
       <button class="quick" type="button" data-service="pharm"><span aria-hidden="true">💊</span>약국</button>
-      <button class="quick" type="button" data-service="hospital"><span aria-hidden="true">🏥</span>병원 동행</button>
       <button class="quick" type="button" data-service="office"><span aria-hidden="true">🏛️</span>관공서</button>
+      <button class="quick companion" type="button" data-service="walk"><span aria-hidden="true">🚶</span>산책 동행</button>
+      <button class="quick companion" type="button" data-service="movie"><span aria-hidden="true">🎬</span>영화 동행</button>
+      <button class="quick companion" type="button" data-service="market"><span aria-hidden="true">🧺</span>시장 동행</button>
     </div>
 
     <div class="section-head">
@@ -129,6 +140,65 @@
     </div>
   </section>
 
+  <!-- ============ 동행 서비스 ============ -->
+  <section class="screen" id="screen-companion" aria-label="동행 서비스">
+    <header class="appbar sub">
+      <button class="back" type="button" data-go="home" aria-label="홈으로">‹</button>
+      <div class="sub-title">
+        <b>🤝 동행 서비스</b>
+        <small>혼자 가기 어려운 곳, 같이 가 드려요</small>
+      </div>
+      <button class="size-btn" type="button" data-size-toggle aria-label="글씨 크기 바꾸기">가</button>
+    </header>
+
+    <div class="page">
+      <div class="cp-hero">
+        <b>“혼자서는 어디 못 가니까”</b>
+        <p>산책, 영화, 시장, 병원까지. 검증된 동네 이웃이 집 앞에서 마중 나와 함께 걸어 드려요.</p>
+        <div class="cp-badges">
+          <span>🛡️ 안심검증 도우미</span><span>📷 출발·도착 알림</span><span>💌 가족에게 전달</span>
+        </div>
+      </div>
+
+      <div class="cp-grid">
+        <button class="cp-tile" type="button" data-service="walk">
+          <span class="cp-ico" aria-hidden="true">🚶</span>
+          <b>산책 동행</b>
+          <small>단지·공원 1시간</small>
+          <span class="cp-price">20,000원</span>
+        </button>
+        <button class="cp-tile" type="button" data-service="movie">
+          <span class="cp-ico" aria-hidden="true">🎬</span>
+          <b>영화·나들이 동행</b>
+          <small>영화관·전시 3시간</small>
+          <span class="cp-price">35,000원</span>
+        </button>
+        <button class="cp-tile" type="button" data-service="market">
+          <span class="cp-ico" aria-hidden="true">🧺</span>
+          <b>시장·장보기 동행</b>
+          <small>전통시장·마트 2시간</small>
+          <span class="cp-price">25,000원</span>
+        </button>
+        <button class="cp-tile" type="button" data-service="hospital">
+          <span class="cp-ico" aria-hidden="true">🏥</span>
+          <b>병원 동행</b>
+          <small>접수·수납·진료 3시간</small>
+          <span class="cp-price">45,000원</span>
+        </button>
+      </div>
+
+      <div class="info-card">
+        <b>💡 이렇게 함께 가요</b>
+        <ol>
+          <li>동행 종류와 시간을 고르면 요금이 바로 나와요.</li>
+          <li>도우미가 집 앞까지 마중 나가 함께 이동해요.</li>
+          <li>출발·도착 사진과 위치가 가족 폰으로 도착해요.</li>
+        </ol>
+      </div>
+      <p class="cp-note">거동이 불편하시면 휠체어·보행보조기를 챙겨 드려요. 필요하면 <b>동네 물건 대여</b>에서 하루 3,000원에 빌릴 수 있어요.</p>
+    </div>
+  </section>
+
   <!-- ============ 생활도움 ============ -->
   <section class="screen" id="screen-help" aria-label="생활도움·안심대행">
     <header class="appbar sub">
@@ -143,6 +213,7 @@
     <div class="page">
       <div class="filter-line" id="svcFilters">
         <button class="chip on" type="button" data-group="전체">전체</button>
+        <button class="chip" type="button" data-group="동행">동행</button>
         <button class="chip" type="button" data-group="장보기">장보기</button>
         <button class="chip" type="button" data-group="병원">병원</button>
         <button class="chip" type="button" data-group="서류">서류</button>
@@ -303,6 +374,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8z"/><path d="M8.6 9 11 4M15.4 9 13 4"/></svg>
       <span>생활도움</span>
     </button>
+    <button class="tab" type="button" data-tab="companion" data-go="companion">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.4" r="2.6"/><circle cx="16.4" cy="9.6" r="2"/><path d="M3.8 19.4c0-2.9 2.3-4.8 5.2-4.8s5.2 1.9 5.2 4.8M15 14.9c2.6 0 4.6 1.5 5 4"/></svg>
+      <span>동행</span>
+    </button>
     <button class="tab" type="button" data-tab="rent" data-go="rent">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 12 4l8.5 4.5v7L12 20l-8.5-4.5z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v7"/></svg>
       <span>물건대여</span>
@@ -382,8 +457,9 @@
         <li><b>① 전화로 바로 부탁</b><span>“번호를 외우지 않아도 됩니다” → 1661-0000 안심번호와 통화 시연 보여 주기</span></li>
         <li><b>② 말로 부탁하기</b><span>“감기약 좀 사다 줘”를 눌러 4칸 자동 정리와 도우미 매칭까지</span></li>
         <li><b>③ 응급 분기</b><span>“혼자 있는데 너무 어지러워요”를 눌러 119 연결 화면을 보여 주기</span></li>
-        <li><b>④ 동네 물건 대여</b><span>휠체어 하루 3,000원, 이웃에게 신청하는 화면</span></li>
-        <li><b>⑤ 가족 안심 리포트</b><span>보호자 폰에 사진·영수증·위치가 도착하는 화면으로 마무리</span></li>
+        <li><b>④ 동행 서비스</b><span>산책·영화·시장·병원 동행 중 하나를 골라 접수하는 화면</span></li>
+        <li><b>⑤ 동네 물건 대여</b><span>휠체어 하루 3,000원, 이웃에게 신청하는 화면</span></li>
+        <li><b>⑥ 가족 안심 리포트</b><span>보호자 폰에 사진·영수증·위치가 도착하는 화면으로 마무리</span></li>
       </ol>
       <p class="sheet-note">글씨가 작으면 오른쪽 위 <b>가</b> 버튼으로 크게 키울 수 있어요.</p>
     </div>
@@ -425,6 +501,7 @@
         <button class="ex-chip danger" type="button" data-say="혼자 있는데 너무 어지러워요">“혼자 있는데 너무 어지러워요”</button>
         <button class="ex-chip" type="button" data-say="휠체어 하루만 빌릴 수 있나요?">“휠체어 하루만 빌릴 수 있나요?”</button>
         <button class="ex-chip" type="button" data-say="내일 병원 가는 것 좀 도와줘">“내일 병원 가는 것 좀 도와줘”</button>
+        <button class="ex-chip" type="button" data-say="오후에 산책 같이 해 줘">“오후에 산책 같이 해 줘”</button>
         <button class="ex-chip" type="button" data-say="등본 떼러 주민센터 다녀와 줘">“등본 떼러 주민센터 다녀와 줘”</button>
       </div>
 

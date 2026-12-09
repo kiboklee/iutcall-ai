@@ -14,7 +14,10 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const SERVICES = [
   { id:'grocery', icon:'🛒', name:'장보기·마트 심부름', desc:'우유, 계란, 채소… 필요한 것만 사다 드려요', price:8000, unit:'1건', time:'약 40분', tag:'가장 많이 찾아요', warm:true, group:'장보기', goods:'물품 실비 별도(보통 1~2만 원)' },
   { id:'pharm', icon:'💊', name:'약국·처방약 받아오기', desc:'처방전 사진만 주시면 약국에서 받아 드려요', price:6000, unit:'1건', time:'약 25분', group:'장보기', goods:'약값은 영수증 그대로' },
-  { id:'hospital', icon:'🏥', name:'병원 동행', desc:'접수·수납·진료실 안내까지 함께 가요', price:45000, unit:'3시간', time:'3시간', tag:'보호자 안심', warm:true, group:'병원', goods:'교통비·비급여 본인 부담' },
+  { id:'hospital', icon:'🏥', name:'병원 동행', desc:'접수·수납·진료실 안내까지 함께 가요', price:45000, unit:'3시간', time:'3시간', tag:'보호자 안심', warm:true, group:'병원', companion:true, helper:'최영수', goods:'교통비·비급여 본인 부담', ph:'예) 동구 보건소, 내일 오전 10시' },
+  { id:'walk', icon:'🚶', name:'산책 동행', desc:'단지·공원을 1시간 함께 걸어 드려요', price:20000, unit:'1시간', time:'약 1시간', tag:'동행 신규', warm:true, group:'동행', companion:true, helper:'김미숙', goods:'음료·간식 실비 별도', ph:'예) 송현동 근린공원, 오후 4시부터 1시간' },
+  { id:'movie', icon:'🎬', name:'영화·나들이 동행', desc:'영화관·전시·공원 나들이를 같이 가요', price:35000, unit:'3시간', time:'3시간', tag:'동행 신규', warm:true, group:'동행', companion:true, helper:'정미경', goods:'관람료·교통비 별도', ph:'예) CGV 송현, 토요일 오후 2시 영화' },
+  { id:'market', icon:'🧺', name:'시장·장보기 동행', desc:'전통시장·마트를 함께 돌며 장바구니를 들어 드려요', price:25000, unit:'2시간', time:'약 2시간', group:'동행', companion:true, helper:'최영수', goods:'물품 실비 별도', ph:'예) 송현시장, 수요일 오전 10시' },
   { id:'office', icon:'🏛️', name:'관공서 서류 대행', desc:'주민센터·등본·인감 등 서류를 대신 받아 와요', price:15000, unit:'1건', time:'약 1시간', group:'서류', goods:'수수료·증명서 발급비 별도' },
   { id:'meal', icon:'🍲', name:'반찬·식사 챙김', desc:'따뜻한 반찬과 죽을 사다 드려요', price:12000, unit:'1건', time:'약 40분', group:'장보기', goods:'음식값 실비 별도' },
   { id:'repair', icon:'💡', name:'생활 수리·전등 교체', desc:'전등, 수도꼭지, 문고리 간단 수리', price:20000, unit:'1건', time:'약 1시간', group:'집안일', goods:'부품값 별도(영수증 첨부)' }
@@ -40,6 +43,9 @@ const CAT = {
   grocery:  { label:'장보기', icon:'🛒', action:'마트에서 장보기', fee:8000, goods:9000, helper:'김미숙', eta:'22분' },
   pharmacy: { label:'약국', icon:'💊', action:'약국에서 약 받아오기', fee:6000, goods:6000, helper:'김미숙', eta:'18분' },
   hospital: { label:'병원 동행', icon:'🏥', action:'병원 접수·진료 동행', fee:45000, goods:0, helper:'최영수', eta:'35분' },
+  walk:     { label:'산책 동행', icon:'🚶', action:'동네 산책 1시간 함께 걷기', fee:20000, goods:0, helper:'김미숙', eta:'25분' },
+  movie:    { label:'영화·나들이 동행', icon:'🎬', action:'영화관·나들이 함께 가기', fee:35000, goods:10000, helper:'정미경', eta:'40분' },
+  market:   { label:'시장·장보기 동행', icon:'🧺', action:'전통시장 함께 장보기', fee:25000, goods:8000, helper:'최영수', eta:'30분' },
   office:   { label:'관공서', icon:'🏛️', action:'관공서 서류 받아오기', fee:15000, goods:2000, helper:'박정자', eta:'48분' },
   rent:     { label:'물건 대여', icon:'🧰', action:'동네 물건 대여', fee:3000, goods:0, helper:'박정자', eta:'25분' },
   meal:     { label:'식사 챙김', icon:'🍲', action:'식사·반찬 챙겨 드리기', fee:12000, goods:8000, helper:'정미경', eta:'30분' },
@@ -110,6 +116,7 @@ function updateOngoing(title, helper, eta){
 
 /* ---------------- 말로 부탁: AI 분류 ---------------- */
 const ITEM_WORDS = ['우유','계란','감기약','혈압약','두부','김치','채소','과일','생수','휴지','쌀','라면','반찬','빵'];
+const COMPANION_CATS = ['walk','movie','market','hospital'];
 
 function analyze(raw){
   const t = String(raw || '').replace(/\s+/g, ' ').trim();
@@ -117,11 +124,14 @@ function analyze(raw){
 
   let cat = 'care';
   if (/(빌리|빌릴|대여|휠체어|드릴|사다리|카시트|냄비|캐리어)/.test(t)) cat = 'rent';
+  else if (/(산책|걷|걸어|공원|바람\s*쐬)/.test(t)) cat = 'walk';
+  else if (/(영화|나들이|전시|구경|외출)/.test(t)) cat = 'movie';
+  else if (/(시장|장\s*보러|장보러)/.test(t)) cat = 'market';
   else if (/(약국|감기약|혈압약|처방|소화제|연고|약\b|약 좀|약을)/.test(t)) cat = 'pharmacy';
   else if (/(병원|진료|접수|검사|보건소|의원|치과|동행)/.test(t)) cat = 'hospital';
   else if (/(주민센터|등본|서류|민원|관공서|인감|증명서|행정복지)/.test(t)) cat = 'office';
   else if (/(반찬|식사|죽|밥 좀|끼니)/.test(t)) cat = 'meal';
-  else if (/(장보|장 좀|우유|계란|마트|채소|과일|사다|시장|생필품)/.test(t)) cat = 'grocery';
+  else if (/(장보|장 좀|우유|계란|마트|채소|과일|사다|생필품)/.test(t)) cat = 'grocery';
   else if (/(청소|빨래|설거지|정리)/.test(t)) cat = 'care';
 
   /* 언제 */
@@ -150,7 +160,7 @@ function analyze(raw){
   if (/개|강아지|반려/.test(t)) cautions.push('반려견 있음');
   if (/알레르기/.test(t)) cautions.push('알레르기 있음');
   if (/휠체어|거동|지팡이/.test(t)) cautions.push('거동이 불편함');
-  if (cautions.length === 0) cautions.push('문 앞에 두고 벨 눌러 주세요');
+  if (cautions.length === 0) cautions.push(COMPANION_CATS.includes(cat) ? '집 앞 마중 · 가족에게 알림' : '문 앞에 두고 벨 눌러 주세요');
 
   /* 무엇을 */
   const found = ITEM_WORDS.filter(w => t.includes(w));
@@ -380,6 +390,7 @@ function completeRequest(info){
 function openService(id){
   const s = SERVICES.find(x => x.id === id);
   if (!s) return;
+  const helper = s.helper || '김미숙';
   $('#svcSheetBody').innerHTML = `
     <h2 id="svcTitle">${esc(s.name)}</h2>
     <p class="sheet-sub">${esc(s.desc)}</p>
@@ -390,6 +401,8 @@ function openService(id){
       <div class="quote-row total"><span>예상 합계</span><b>${won(s.price)} + 실비</b></div>
     </div>
 
+    ${s.companion ? `<p class="cp-sheet-note">🤝 동행은 도우미가 <b>집 앞까지 마중</b> 나가 함께 이동해요. 출발·도착 사진과 위치가 가족에게 전달됩니다.</p>` : ''}
+
     <div class="type-alt">
       <label>언제 도와드릴까요?</label>
       <div class="filter-line" id="whenPick" style="padding:0 0 6px">
@@ -397,8 +410,8 @@ function openService(id){
         <span class="chip" data-when="내일 오전 10시">내일 오전</span>
         <span class="chip" data-when="내일 오후 3시">내일 오후</span>
       </div>
-      <label for="svcMemo" style="margin-top:10px">요청하실 내용 (없으면 비워 두세요)</label>
-      <input id="svcMemo" type="text" placeholder="예) 우유 1L, 계란 10구, 감기약" style="width:100%;font:inherit;font-size:.92rem;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line)">
+      <label for="svcMemo" style="margin-top:10px">${s.companion ? '어디로, 어떻게 모실까요?' : '요청하실 내용 (없으면 비워 두세요)'}</label>
+      <input id="svcMemo" type="text" placeholder="${esc(s.ph || '예) 우유 1L, 계란 10구, 감기약')}" style="width:100%;font:inherit;font-size:.92rem;padding:13px 14px;border-radius:13px;border:1.5px solid var(--line)">
     </div>
 
     <button class="btn-primary wide" type="button" id="svcGo">이 내용으로 부탁하기</button>
@@ -414,19 +427,23 @@ function openService(id){
   $('#svcGo').onclick = () => {
     const when = ($('#whenPick .chip.on') || {}).dataset ? $('#whenPick .chip.on').dataset.when : '오늘 오후 3시';
     const memo = $('#svcMemo').value.trim();
+    const rows = [
+      ['무엇을', memo || s.name],
+      ['언제', when],
+      ['예상 요금', won(s.price) + ' + 실비'],
+      ['도우미', helper + ' 님 (안심검증)']
+    ];
+    if (s.companion) rows.splice(2, 0, ['만날 곳', '집 앞 마중 · 함께 이동']);
     showSuccess({
       icon: s.icon,
-      title: '부탁을 접수했어요',
+      title: s.companion ? '동행을 접수했어요' : '부탁을 접수했어요',
       sub: `${s.name} · ${when}`,
-      rows: [
-        ['무엇을', memo || s.name],
-        ['언제', when],
-        ['예상 요금', won(s.price) + ' + 실비'],
-        ['도우미', '김미숙 님 (안심검증)']
-      ],
-      note: '보호자(딸)에게 접수 알림을 보냈어요. 도우미가 출발하면 다시 알려 드릴게요.'
+      rows,
+      note: s.companion
+        ? '도우미가 집 앞으로 마중 나가요. 출발·도착 사진과 위치를 보호자(딸)에게 보내 드려요.'
+        : '보호자(딸)에게 접수 알림을 보냈어요. 도우미가 출발하면 다시 알려 드릴게요.'
     });
-    updateOngoing(s.name, '김미숙 도우미 · 송현동 420m', '20분');
+    updateOngoing(s.name, helper + ' 도우미 · 송현동 420m', '20분');
   };
 }
 
@@ -554,7 +571,8 @@ function renderPast(){
 
 /* ---------------- 생활도움 목록 ---------------- */
 function renderServices(group = '전체'){
-  const list = group === '전체' ? SERVICES : SERVICES.filter(s => s.group === group);
+  const list = group === '전체' ? SERVICES
+    : SERVICES.filter(s => s.group === group || (group === '동행' && s.companion));
   $('#svcList').innerHTML = list.map(s => `
     <button class="svc-card" type="button" data-service="${s.id}">
       <span class="svc-ico" aria-hidden="true">${s.icon}</span>
@@ -737,6 +755,10 @@ function init(){
   renderItems();
   renderPast();
   bind();
+
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'companion' || mode === 'rent' || mode === 'report') go(mode);
+  else if (mode === 'voice') openVoice();
 
   if ('serviceWorker' in navigator){
     window.addEventListener('load', () => {
