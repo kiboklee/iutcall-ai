@@ -656,6 +656,8 @@ b{font-weight:800}
     overscroll-behavior:contain;
   }
   .phone::-webkit-scrollbar{width:0;height:0}
+  .sheet,.flow{scrollbar-width:none}
+  .sheet::-webkit-scrollbar,.flow::-webkit-scrollbar{width:0;height:0}
   .tabbar{position:sticky;bottom:0;transform:none;left:auto}
   .sheet{bottom:40px;max-height:calc(100dvh - 100px);border-radius:26px 26px 0 0}
   .flow{top:22px;bottom:40px;height:auto;border-radius:34px;overflow-y:auto}
