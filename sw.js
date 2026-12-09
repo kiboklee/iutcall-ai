@@ -1,7 +1,7 @@
 /* 내비서 AI — 오프라인에서도 열리도록 하는 최소 캐시
    · 화면(HTML)은 항상 새로 받아 오고, 인터넷이 없을 때만 저장본을 씁니다.
    · 나머지 파일은 저장본을 먼저 보여 주고 뒤에서 새 파일로 바꿉니다. */
-const CACHE = 'iutcall-ai-v5';
+const CACHE = 'iutcall-ai-v6';
 const ASSETS = [
   './',
   './index.html',

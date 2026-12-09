@@ -220,6 +220,17 @@ b{font-weight:800}
   background:#fff6e8;border:1px solid #ffdcae;font-size:.8rem;line-height:1.55;color:#7d5a2d;
 }
 
+/* ---------- 시범 접수 보내기 ---------- */
+.send-box{
+  width:100%;margin:6px 0 12px;padding:14px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fbfcf9;color:var(--ink);
+  font:inherit;font-size:.86rem;line-height:1.6;resize:none;
+}
+.send-box:focus{outline:2px solid #cfe6dc;outline-offset:1px}
+.send-btns{display:flex;flex-direction:column;gap:9px}
+.send-row{display:flex;gap:9px}
+.send-row .btn-ghost{flex:1;text-align:center;display:block}
+
 .ongoing{
   margin:0 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
   padding:16px;box-shadow:var(--shadow);
