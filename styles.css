@@ -58,22 +58,6 @@ b{font-weight:800}
   overflow-x:hidden;
   padding-bottom:calc(86px + env(safe-area-inset-bottom));
 }
-@media(min-width:520px){
-  body{background:radial-gradient(120% 90% at 50% 0%,#eef2ec 0%,#dfe6de 60%,#d5ded5 100%)}
-  .phone{
-    margin:22px auto 40px;
-    height:calc(100dvh - 62px);
-    min-height:0;
-    border-radius:34px;
-    box-shadow:0 30px 80px rgba(21,38,33,.22),0 0 0 1px rgba(21,38,33,.05);
-    overflow-y:auto;
-    padding-bottom:0;
-    scrollbar-width:thin;
-  }
-  .tabbar{position:sticky;bottom:0;transform:none;left:auto}
-  .sheet{bottom:40px;max-height:calc(100dvh - 100px);border-radius:26px 26px 0 0}
-  .flow{top:22px;bottom:40px;height:auto;border-radius:34px;overflow-y:auto}
-}
 
 /* ---------- appbar ---------- */
 .appbar{
@@ -656,3 +640,22 @@ b{font-weight:800}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- 데스크톱: 휴대폰 프레임 ---------- */
+@media(min-width:520px){
+  body{background:radial-gradient(120% 90% at 50% 0%,#eef2ec 0%,#dfe6de 60%,#d5ded5 100%)}
+  .phone{
+    margin:22px auto 40px;
+    height:calc(100dvh - 62px);
+    min-height:0;
+    border-radius:34px;
+    box-shadow:0 30px 80px rgba(21,38,33,.22),0 0 0 1px rgba(21,38,33,.05);
+    overflow-y:auto;
+    padding-bottom:0;
+    scrollbar-width:thin;
+  }
+  .tabbar{position:sticky;bottom:0;transform:none;left:auto}
+  .sheet{bottom:40px;max-height:calc(100dvh - 100px);border-radius:26px 26px 0 0}
+  .flow{top:22px;bottom:40px;height:auto;border-radius:34px;overflow-y:auto}
+}
+
