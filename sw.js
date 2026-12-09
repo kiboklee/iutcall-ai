@@ -1,5 +1,7 @@
-/* 이웃콜 AI — 오프라인에서도 열리도록 하는 최소 캐시 */
-const CACHE = 'iutcall-ai-v1';
+/* 이웃콜 AI — 오프라인에서도 열리도록 하는 최소 캐시
+   · 화면(HTML)은 항상 새로 받아 오고, 인터넷이 없을 때만 저장본을 씁니다.
+   · 나머지 파일은 저장본을 먼저 보여 주고 뒤에서 새 파일로 바꿉니다. */
+const CACHE = 'iutcall-ai-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,12 +25,29 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match('./index.html')))
+    caches.match(req).then(hit => {
+      const net = fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => hit);
+      return hit || net;
+    })
   );
 });

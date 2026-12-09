@@ -37,6 +37,8 @@ body{
   line-height:1.5;
   -webkit-tap-highlight-color:transparent;
   letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -60,11 +62,17 @@ b{font-weight:800}
   body{background:radial-gradient(120% 90% at 50% 0%,#eef2ec 0%,#dfe6de 60%,#d5ded5 100%)}
   .phone{
     margin:22px auto 40px;
-    min-height:calc(100dvh - 62px);
+    height:calc(100dvh - 62px);
+    min-height:0;
     border-radius:34px;
     box-shadow:0 30px 80px rgba(21,38,33,.22),0 0 0 1px rgba(21,38,33,.05);
-    overflow:hidden;
+    overflow-y:auto;
+    padding-bottom:0;
+    scrollbar-width:thin;
   }
+  .tabbar{position:sticky;bottom:0;transform:none;left:auto}
+  .sheet{bottom:40px;max-height:calc(100dvh - 100px);border-radius:26px 26px 0 0}
+  .flow{top:22px;bottom:40px;height:auto;border-radius:34px;overflow-y:auto}
 }
 
 /* ---------- appbar ---------- */
@@ -312,7 +320,7 @@ b{font-weight:800}
   position:relative;display:block;width:100%;height:150px;margin-top:11px;border-radius:14px;
   background:linear-gradient(150deg,#e8f0e6,#d7e5da 55%,#c9dccd);overflow:hidden;text-align:left;
 }
-.photo-emoji{position:absolute;left:16px;top:14px;font-size:2.6rem}
+.photo-emoji{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:3.6rem}
 .photo-cap{position:absolute;left:16px;bottom:14px;font-size:.8rem;font-weight:800;color:#173a2d}
 .photo-zoom{position:absolute;right:10px;top:10px;font-size:.66rem;font-weight:800;color:#173a2d;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:999px}
 .alert-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:.7rem;color:var(--ink-2);font-weight:700}

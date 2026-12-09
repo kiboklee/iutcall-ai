@@ -30,10 +30,10 @@ const ITEMS = [
 ];
 
 const PAST = [
-  { date:'12월 3일 (수)', title:'장보기 — 우유·계란·감기약', amount:14900, helper:'김미숙', rating:5 },
-  { date:'11월 27일 (수)', title:'병원 동행 — 동구 보건소', amount:45000, helper:'최영수', rating:5 },
-  { date:'11월 19일 (수)', title:'관공서 — 주민센터 등본', amount:15000, helper:'박정자', rating:4 },
-  { date:'11월 12일 (수)', title:'약국 — 혈압약 받아오기', amount:6000, helper:'김미숙', rating:5 }
+  { date:'12월 3일 (목)', title:'장보기 — 우유·계란·감기약', amount:14900, helper:'김미숙', rating:5 },
+  { date:'11월 27일 (금)', title:'병원 동행 — 동구 보건소', amount:45000, helper:'최영수', rating:5 },
+  { date:'11월 19일 (목)', title:'관공서 — 주민센터 등본', amount:15000, helper:'박정자', rating:4 },
+  { date:'11월 12일 (목)', title:'약국 — 혈압약 받아오기', amount:6000, helper:'김미숙', rating:5 }
 ];
 
 const CAT = {
@@ -65,6 +65,8 @@ function go(name){
   closeAllSheets();
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  const phone = document.getElementById('phone');
+  if (phone && phone.scrollHeight > phone.clientHeight) phone.scrollTo({ top: 0, behavior: 'auto' });
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -107,7 +109,7 @@ function updateOngoing(title, helper, eta){
 }
 
 /* ---------------- 말로 부탁: AI 분류 ---------------- */
-const ITEM_WORDS = ['우유','계란','감기약','혈압약','두부','김치','채소','과일','생수','휴지','쌀','라면','반찬','빵','약'];
+const ITEM_WORDS = ['우유','계란','감기약','혈압약','두부','김치','채소','과일','생수','휴지','쌀','라면','반찬','빵'];
 
 function analyze(raw){
   const t = String(raw || '').replace(/\s+/g, ' ').trim();
@@ -266,7 +268,7 @@ function renderResult(text){
     voiceStep('emergency');
 
     $('#callGuardian').onclick = () => toast('딸(이지은 님)에게 위치와 함께 응급 알림을 보냈어요');
-    $('#emgSafe').onclick = () => renderResult(text.replace(/어지[^ ]*/g, '') || '생활도움 부탁');
+    $('#emgSafe').onclick = () => renderResult('지금은 괜찮아요. 생활도움 부탁');
     return;
   }
 
@@ -351,7 +353,7 @@ function renderResult(text){
 let orderSeq = 2411;
 function completeRequest(info){
   const orderNo = 'A-' + (++orderSeq);
-  $('#doneSub').textContent = info.what ? `“${info.what}”\n도우미를 찾고 있어요. 곧 전화드릴게요.` : '도우미를 찾고 있어요. 곧 전화드릴게요.';
+  $('#doneSub').textContent = `${info.helper || '김미숙'} 도우미에게 부탁 내용을 보냈어요.\n곧 전화드릴게요.`;
   $('#doneSub').style.whiteSpace = 'pre-line';
   $('#orderNo').textContent = '접수번호 ' + orderNo;
 
@@ -525,7 +527,7 @@ function renderPast(){
         <span class="past-stars">${'★'.repeat(p.rating)}${'☆'.repeat(5 - p.rating)}</span>
       </div>
       <b>${esc(p.title)}</b>
-      <div class="past-meta">${esc(p.helper)} 도우미 완료 · 총 ${won(p.amount)}</div>
+      <div class="past-meta">${esc(p.helper)} 도우미 완료</div>
       <div class="past-bottom">
         <span class="past-amount">총 ${won(p.amount)}</span>
         <button class="past-again" type="button" data-again="${i}">다시 부탁</button>
