@@ -488,15 +488,17 @@ b{font-weight:800}
 .sum-heard{font-size:.84rem;color:var(--ink-2);background:#fff;border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:11px 13px;line-height:1.5;margin-bottom:12px}
 .sum-list{display:flex;flex-direction:column;gap:9px}
 .sum-item{
-  display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+  display:flex;gap:12px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;
 }
-.sum-key{
-  flex:none;width:56px;font-size:.72rem;font-weight:900;color:var(--brand-2);
-  display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding-top:2px;
+.sum-ico{
+  flex:none;width:36px;height:36px;border-radius:12px;background:var(--brand-soft);
+  display:grid;place-items:center;font-size:1.05rem;
 }
-.sum-key span{font-size:1.1rem;line-height:1}
-.sum-val{flex:1;font-size:.98rem;font-weight:800;line-height:1.45;min-width:0;outline:none}
-.sum-val[contenteditable="true"]:focus{background:#f4faf7;border-radius:6px;box-shadow:0 0 0 3px rgba(15,122,95,.12)}
+.sum-body{flex:1;min-width:0}
+.sum-label{display:block;font-size:.68rem;font-weight:900;color:var(--ink-3);letter-spacing:.02em}
+.sum-val{font-size:1rem;font-weight:800;line-height:1.45;margin-top:3px;outline:none;border-radius:6px}
+.sum-val[contenteditable="true"]:focus{background:#f4faf7;box-shadow:0 0 0 3px rgba(15,122,95,.12)}
 .sum-note{font-size:.7rem;color:var(--ink-3);margin-top:10px;line-height:1.5}
 
 .helper-mini{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:14px}

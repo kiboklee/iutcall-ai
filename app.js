@@ -280,22 +280,19 @@ function renderResult(text){
     <p class="sum-heard">“${esc(text)}”</p>
 
     <div class="sum-list">
-      <div class="sum-item">
-        <div class="sum-key"><span aria-hidden="true">📦</span>무엇을</div>
-        <div class="sum-val" contenteditable="true">${esc(r.what)}</div>
-      </div>
-      <div class="sum-item">
-        <div class="sum-key"><span aria-hidden="true">🕒</span>언제</div>
-        <div class="sum-val" contenteditable="true">${esc(r.when)}</div>
-      </div>
-      <div class="sum-item">
-        <div class="sum-key"><span aria-hidden="true">💰</span>예산</div>
-        <div class="sum-val" contenteditable="true">${esc(r.budget)}</div>
-      </div>
-      <div class="sum-item">
-        <div class="sum-key"><span aria-hidden="true">⚠️</span>주의</div>
-        <div class="sum-val" contenteditable="true">${esc(r.caution)}</div>
-      </div>
+      ${[
+        ['📦', '무엇을', r.what],
+        ['🕒', '언제', r.when],
+        ['💰', '예산', r.budget],
+        ['⚠️', '주의', r.caution]
+      ].map(([ico, key, val]) => `
+        <div class="sum-item">
+          <span class="sum-ico" aria-hidden="true">${ico}</span>
+          <div class="sum-body">
+            <span class="sum-label">${key}</span>
+            <div class="sum-val" contenteditable="true">${esc(val)}</div>
+          </div>
+        </div>`).join('')}
     </div>
     <p class="sum-note">틀린 칸은 눌러서 바로 고칠 수 있어요.</p>
 
