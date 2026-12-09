@@ -375,7 +375,6 @@ function completeRequest(info){
   if (doneShare) doneShare.onclick = () => openSendShare({
     item: info.what || '생활도움 부탁',
     when: info.when || '오늘 오후',
-    memo: '생활도움 접수',
     fee: won(info.fee || 0) + ((info.goods) ? ' + 실비 ' + won(info.goods) : ''),
     helper: (info.helper || '김미숙') + ' 님'
   });

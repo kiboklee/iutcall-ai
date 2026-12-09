@@ -405,6 +405,7 @@ b{font-weight:800}
 
 /* ---------- sheets ---------- */
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:none}
+#sendSheet{z-index:95}
 .sheet-wrap.open{display:block}
 .sheet-backdrop{position:absolute;inset:0;background:rgba(16,28,23,.45);animation:fadein .2s ease}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
