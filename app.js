@@ -87,7 +87,7 @@ function applyTextSize(v){
   state.textSize = v;
   document.documentElement.dataset.textsize = v;
   try { localStorage.setItem(SIZE_KEY, v); } catch (e) {}
-  const label = v === 'normal' ? '가' : v === 'large' ? '가＋' : '가＋＋';
+  const label = v === 'normal' ? '가' : v === 'large' ? '가+' : '가++';
   $$('#sizeBtn, [data-size-toggle]').forEach(b => { b.textContent = label; });
 }
 function cycleTextSize(){
