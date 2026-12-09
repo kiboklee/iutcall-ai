@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="이웃콜 AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#18ac85"/>
+      <stop offset="1" stop-color="#084e3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M256 118c-70 0-126 46-126 104 0 30 15 57 40 76v52c0 12 14 19 24 12l39-27c8 1 15 2 23 2 70 0 126-46 126-104S326 118 256 118z" fill="#ffffff"/>
+  <path d="M256 254c-4-3-30-18-30-38 0-13 10-22 22-22 8 0 12 4 15 9 3-5 8-9 15-9 12 0 22 9 22 22 0 20-26 35-30 38-3 2-7 2-9 0z" fill="#0f7a5f"/>
+</svg>

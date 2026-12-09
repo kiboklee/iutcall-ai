@@ -1,0 +1,24 @@
+{
+  "name": "이웃콜 AI — 말 한마디로 부르는 동네 이웃",
+  "short_name": "이웃콜 AI",
+  "description": "전화 한 통, 말 한마디로 동네 이웃 도우미를 부르는 생활도움·안심대행·이웃 대여 서비스",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f3",
+  "theme_color": "#0f7a5f",
+  "categories": ["lifestyle", "health", "social"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "말로 부탁하기", "short_name": "말로 부탁", "url": "./?mode=voice" },
+    { "name": "동네 물건 대여", "short_name": "물건 대여", "url": "./?mode=rent" }
+  ]
+}
