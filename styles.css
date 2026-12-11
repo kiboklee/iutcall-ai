@@ -163,7 +163,7 @@ b{font-weight:800}
   background:#fbbf24;padding:3px 8px;border-radius:999px;line-height:1.4;
 }
 .safe-name{font-size:1.06rem;font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#fff}
-.safe-desc{display:block;margin-top:10px;font-size:.79rem;font-weight:700;line-height:1.5;color:#cddff2}
+.safe-desc{display:block;margin-top:10px;font-size:.79rem;font-weight:700;line-height:1.5;color:#cddff2;text-wrap:balance}
 .safe-cta{
   display:block;margin-top:12px;padding:15px 12px;border-radius:15px;text-align:center;
   background:linear-gradient(135deg,#ffd166,#f5a524);color:#22190a;
