@@ -17,7 +17,7 @@
 <meta property="og:title" content="딱콜 AI — 말 한마디로 부르는 동네 이웃">
 <meta property="og:description" content="생활도움·동행·동네 물건 대여·가족 안심 리포트. 딱콜 AI 체험판 웹앱.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="styles.css?v=20261212g">
+<link rel="stylesheet" href="styles.css?v=20261212h">
 </head>
 <body>
 
@@ -43,6 +43,43 @@
         <button class="size-btn" id="sizeBtn" type="button" aria-label="글씨 크기 바꾸기">가</button>
       </div>
     </header>
+
+    <!-- ===== 맨 앞: 왕큰 '말로 딱콜 부르기' + 원터치 4칸 ===== -->
+    <div class="hero-call">
+      <button class="hero-voice" type="button" id="heroVoice" aria-label="말로 딱콜 부르기. 누르면 마이크가 켜지고, 부탁할 일을 말로 하시면 됩니다.">
+        <span class="hero-voice-mic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8v3.4"/>
+          </svg>
+        </span>
+        <b class="hero-voice-title">말로 딱콜 부르기</b>
+        <span class="hero-voice-sub">누르고 “감기약 좀 사다 줘” 하세요</span>
+        <span class="hero-voice-tag">🎤 말하면 AI가 접수해 드려요</span>
+      </button>
+
+      <div class="hero-quick" role="group" aria-label="자주 쓰는 메뉴 바로 가기">
+        <button class="hero-tile" type="button" data-go="companion">
+          <span class="hero-tile-ico" aria-hidden="true">🏥</span>
+          <b>병원 동행</b>
+          <small>같이 가 드려요</small>
+        </button>
+        <button class="hero-tile" type="button" data-go="help">
+          <span class="hero-tile-ico" aria-hidden="true">🔧</span>
+          <b>생활 도움</b>
+          <small>장보기·약국·서류</small>
+        </button>
+        <button class="hero-tile" type="button" data-go="rent">
+          <span class="hero-tile-ico" aria-hidden="true">📦</span>
+          <b>물건 대여</b>
+          <small>휠체어·공구 하루</small>
+        </button>
+        <button class="hero-tile" type="button" data-go="scam">
+          <span class="hero-tile-ico" aria-hidden="true">🛡️</span>
+          <b>사기 감별</b>
+          <small>문자·카톡 검사</small>
+        </button>
+      </div>
+    </div>
 
     <div class="home-top">
       <div class="loc-line">
@@ -88,15 +125,6 @@
         <span class="big-txt">
           <b>전화로 바로 부탁</b>
           <small>010-3338-9730 · 카톡 상담 · 운영 중 순차 확인</small>
-        </span>
-        <span class="big-arrow" aria-hidden="true">›</span>
-      </button>
-
-      <button class="big-btn big-voice" type="button" id="openVoice">
-        <span class="big-ico" aria-hidden="true">🎙️</span>
-        <span class="big-txt">
-          <b>말로 부탁하기</b>
-          <small>말씀만 하세요. AI가 접수해 드려요</small>
         </span>
         <span class="big-arrow" aria-hidden="true">›</span>
       </button>
@@ -541,14 +569,14 @@
       <p class="sheet-sub">이 앱에서 무엇이 실제로 되고, 무엇이 예시 화면인지 알려 드려요.</p>
       <ol class="guide-list">
         <li><b>① 전화로 바로 부탁</b><span>“번호를 외우지 않아도 됩니다” → 010-3338-9730으로 바로 연결(실제 통화)</span></li>
-        <li><b>② 말로 부탁하기</b><span>“감기약 좀 사다 줘”를 눌러 4칸 자동 정리와 도우미 매칭까지</span></li>
+        <li><b>② 맨 위 큰 버튼 “말로 딱콜 부르기”</b><span>마이크에 대고 “감기약 좀 사다 줘”라고 말하면 4칸 자동 정리와 도우미 매칭까지</span></li>
         <li><b>③ 응급 분기</b><span>“혼자 있는데 너무 어지러워요”를 눌러 119 연결 화면을 보여 주기</span></li>
         <li><b>④ 동행 서비스</b><span>산책·영화·시장·병원 동행 중 하나를 골라 접수하는 화면</span></li>
         <li><b>⑤ 동네 물건 대여</b><span>휠체어 하루 3,000원, 이웃에게 신청하는 화면</span></li>
         <li><b>⑥ 가족 안심 리포트</b><span>보호자 폰에 사진·영수증·위치가 도착하는 화면으로 마무리</span></li>
         <li><b>⑦ 시범 접수 보내기</b><span>접수 화면에서 성함·연락처를 적고 “카톡·문자로 보내기”로 요약을 복사·공유</span></li>
       </ol>
-      <p class="sheet-note">①·⑦은 실제로 됩니다(전화·카톡 접수). ②~⑥의 도우미 이름·진행 화면은 앱 사용법을 보여 주는 <b>예시</b>입니다. 글씨가 작으면 오른쪽 위 <b>가</b> 버튼으로 크게 키울 수 있어요.</p>
+      <p class="sheet-note">①·⑦은 실제로 됩니다(전화·카톡 접수). ②는 브라우저가 음성 인식을 지원하면 <b>말을 실제로 받아 적고</b>, 마이크를 쓸 수 없는 화면에서는 예시 문장으로 대신 보여 드려요. ②~⑥의 도우미 이름·진행 화면은 앱 사용법을 보여 주는 <b>예시</b>입니다. 글씨가 작으면 오른쪽 위 <b>가</b> 버튼으로 크게 키울 수 있어요.</p>
     </div>
   </div>
 
@@ -599,7 +627,12 @@
           <button class="btn-send" type="button" id="typeSend">보내기</button>
         </div>
       </div>
-      <p class="demo-hint">시제품이라 음성 인식은 흉내를 냅니다. 예시 문장을 눌러 보세요.</p>
+
+      <div class="voice-direct">
+        <a class="voice-direct-btn tel" href="tel:+821033389730"><span aria-hidden="true">📞</span> 전화로 부탁</a>
+        <a class="voice-direct-btn kakao" href="https://pf.kakao.com/_McwxmX" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> 카톡으로 부탁</a>
+      </div>
+      <p class="demo-hint" id="voiceHint">마이크에 대고 말씀하시면 그대로 받아 적어요. 잘 안 되면 아래에 적으셔도 돼요.</p>
     </div>
 
     <!-- 2. 정리 중 -->
@@ -726,6 +759,6 @@
 <script src="scam/content.js"></script>
 <script src="scam/engine.js"></script>
 <script src="scam/ui.js"></script>
-<script src="app.js?v=20261212c"></script>
+<script src="app.js?v=20261212h"></script>
 </body>
 </html>

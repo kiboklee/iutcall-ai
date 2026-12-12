@@ -53,7 +53,7 @@ const CAT = {
 };
 
 /* ---------------- 상태 ---------------- */
-const state = { textSize:'normal', voice:{ sentence:'', timer:null, typing:null }, call:{ timer:null, timers:[] }, rentPeriod:1 };
+const state = { textSize:'normal', voice:{ sentence:'', timer:null, typing:null, rec:null, watch:null, lastError:'', micBlocked:false, hangCount:0 }, call:{ timer:null, timers:[] }, rentPeriod:1 };
 
 const SIZE_KEY = 'iutcall.textsize';
 try { state.textSize = localStorage.getItem(SIZE_KEY) || 'normal'; } catch (e) {}
@@ -186,6 +186,7 @@ function voiceStep(name){
 
 function resetVoice(){
   clearTimeout(state.voice.timer);
+  clearTimeout(state.voice.watch);
   clearInterval(state.voice.typing);
   voiceStep('listen');
   $('#heardBox').hidden = true;
@@ -196,13 +197,26 @@ function resetVoice(){
   $('#typeInput').value = '';
 }
 
-function openVoice(){
+function openVoice(autoListen){
   resetVoice();
   $('#voiceFlow').classList.add('open');
   document.body.style.overflow = 'hidden';
+  /* 홈 맨 앞의 큰 버튼으로 열었으면 바로 듣기 시작한다 */
+  if (autoListen){
+    clearTimeout(state.voice.timer);
+    state.voice.timer = setTimeout(() => {
+      const flow = $('#voiceFlow');
+      const step = $('#voiceFlow .vstep.active');
+      if (!flow || !flow.classList.contains('open')) return;
+      if (!step || step.dataset.step !== 'listen') return;
+      if (!$('#micBtn') || $('#micBtn').classList.contains('listening')) return;
+      listen();
+    }, 460);
+  }
 }
 function closeVoice(){
   clearTimeout(state.voice.timer);
+  clearTimeout(state.voice.watch);
   clearInterval(state.voice.typing);
   $('#voiceFlow').classList.remove('open');
   document.body.style.overflow = '';
@@ -221,18 +235,124 @@ function typeOut(el, text, done){
   }, 42);
 }
 
-function listen(){
+/* 마이크: 브라우저 음성인식이 되면 그대로 받아 적고,
+   안 되는 화면(미지원·권한 거부·오류)에서는 예시로 대신 들려 드린다. 어떤 경우에도 화면이 멈추지 않게. */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+function micOnUi(){
   const mic = $('#micBtn');
-  if (mic.classList.contains('listening')) return;
-  mic.classList.add('listening');
-  $('.mic-wrap').classList.add('live');
+  if (mic) mic.classList.add('listening');
+  const wrap = $('.mic-wrap');
+  if (wrap) wrap.classList.add('live');
   $('#micState').textContent = '듣고 있어요… 말씀하세요';
   $('#heardBox').hidden = false;
   $('#heardText').textContent = '';
+}
+function micOffUi(){
+  const mic = $('#micBtn');
+  if (mic) mic.classList.remove('listening');
+  const wrap = $('.mic-wrap');
+  if (wrap) wrap.classList.remove('live');
+  /* 아무 말도 못 들었으면 빈 '들린 말' 칸은 접어 둔다 */
+  const box = $('#heardBox');
+  const txt = $('#heardText');
+  if (box && txt && !txt.textContent.trim()) box.hidden = true;
+}
+function setVoiceHint(msg){
+  const el = $('#voiceHint');
+  if (el && msg) el.textContent = msg;
+}
 
+function simulateListen(){
+  clearTimeout(state.voice.timer);
   state.voice.timer = setTimeout(() => {
     finishListen(pick(['감기약 좀 사다 줘', '우유랑 계란 사다 줘', '혼자 있는데 너무 어지러워요']));
   }, 2300);
+}
+
+function listen(){
+  const mic = $('#micBtn');
+  if (!mic || mic.classList.contains('listening')) return;
+  micOnUi();
+
+  /* 이미 마이크가 막힌 화면에서는 예시로 진행 */
+  if (!SpeechRec || state.voice.micBlocked){ simulateListen(); return; }
+
+  let rec;
+  try { rec = new SpeechRec(); } catch (e) { state.voice.micBlocked = true; simulateListen(); return; }
+
+  let heard = '';
+  state.voice.rec = rec;
+  rec.lang = 'ko-KR';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+
+  rec.onresult = ev => {
+    let text = '';
+    try {
+      for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+    } catch (e) { text = ''; }
+    text = text.trim();
+    if (!text) return;
+    heard = text;
+    state.voice.lastError = '';
+    state.voice.hangCount = 0;
+    $('#heardBox').hidden = false;
+    $('#heardText').textContent = text;
+  };
+
+  rec.onerror = ev => {
+    const code = (ev && ev.error) || '';
+    state.voice.lastError = code;
+    if (code === 'not-allowed' || code === 'service-not-allowed'){
+      state.voice.micBlocked = true;
+      setVoiceHint('이 화면에서는 마이크를 쓸 수 없어요. 아래에 글로 적으시거나, 전화·카톡으로 부탁해 주세요.');
+    } else if (code === 'no-speech'){
+      setVoiceHint('잘 못 들었어요. 마이크를 다시 누르고 조금 크게 말씀해 주세요.');
+    } else {
+      setVoiceHint('말을 알아듣지 못했어요. 다시 눌러 말씀하시거나 아래에 적어 주세요.');
+    }
+  };
+
+  rec.onend = () => {
+    clearTimeout(state.voice.watch);
+    micOffUi();
+    if (heard){ finishListen(heard); return; }
+    const code = state.voice.lastError;
+    state.voice.lastError = '';
+    if (code === 'no-speech') $('#micState').textContent = '잘 못 들었어요 · 다시 눌러 주세요';
+    else if (code === 'not-allowed' || code === 'service-not-allowed') $('#micState').textContent = '마이크를 쓸 수 없어요';
+    else $('#micState').textContent = '다시 눌러 말씀해 주세요';
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    state.voice.micBlocked = true;
+    simulateListen();
+    return;
+  }
+
+  /* 마이크가 응답 없이 멈춰 있으면(권한 창을 그냥 닫았거나, 음성 서비스가 없는 화면)
+     9초 뒤 스스로 멈추고 글·전화·카톡으로 이어지게 한다. */
+  clearTimeout(state.voice.watch);
+  state.voice.watch = setTimeout(() => {
+    if (!mic.classList.contains('listening')) return;
+    try { rec.abort(); } catch (e) {}
+    micOffUi();
+    state.voice.hangCount = (state.voice.hangCount || 0) + 1;
+    if (state.voice.hangCount >= 2){
+      state.voice.micBlocked = true;
+      setVoiceHint('이 화면에서는 마이크가 잘 안 돼요. 아래에 글로 적으시거나, 전화·카톡으로 부탁해 주세요.');
+      $('#micState').textContent = '글로 적어 주세요';
+      const ti = $('#typeInput');
+      if (ti) ti.focus();
+    } else {
+      setVoiceHint('마이크가 대답이 없어요. 다시 눌러 말씀하시거나 아래에 적어 주세요.');
+      $('#micState').textContent = '다시 눌러 말씀해 주세요';
+    }
+  }, 9000);
 }
 
 function finishListen(sentence){
@@ -803,7 +923,10 @@ function bind(){
     if (doneBtn){ closeVoice(); go('home'); return; }
   });
 
-  $('#openVoice').onclick = openVoice;
+  const heroVoiceBtn = $('#heroVoice');
+  if (heroVoiceBtn) heroVoiceBtn.onclick = () => openVoice(true);
+  const openVoiceBtn = $('#openVoice');
+  if (openVoiceBtn) openVoiceBtn.onclick = () => openVoice(false);
   $('#voiceClose').onclick = closeVoice;
   $('#micBtn').onclick = listen;
 
@@ -861,6 +984,11 @@ function bind(){
 /* ---------------- 시작 ---------------- */
 function init(){
   applyTextSize(state.textSize);
+  if ($('#voiceHint')){
+    $('#voiceHint').textContent = SpeechRec
+      ? '마이크에 대고 말씀하시면 그대로 받아 적어요. 잘 안 되면 아래에 적으셔도 돼요.'
+      : '이 화면에서는 말로 알아듣기를 예시로 보여 드려요. 예시 문장을 누르거나 아래에 적어 주세요.';
+  }
   renderServices();
   renderItems();
   renderPast();
