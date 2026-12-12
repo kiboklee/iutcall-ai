@@ -61,21 +61,21 @@
   "screenshots": [
     {
       "src": "store/phone-01-home.png",
-      "sizes": "1080x1920",
+      "sizes": "1170x2079",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "말 한마디로 부탁하는 홈 화면"
     },
     {
       "src": "store/phone-02-scam-result.png",
-      "sizes": "1080x1920",
+      "sizes": "1170x2079",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "앱 안에서 바로 하는 사기 문자 검사"
     },
     {
       "src": "store/phone-04-companion.png",
-      "sizes": "1080x1920",
+      "sizes": "1170x2079",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "산책·병원 동행 서비스"
