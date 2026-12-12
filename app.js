@@ -1,5 +1,5 @@
 /* =========================================================
-   내비서 AI — 시제품 웹앱 동작
+   딱콜 AI — 시제품 웹앱 동작
    (모든 데이터는 시연용 예시입니다)
    ========================================================= */
 'use strict';
@@ -565,7 +565,7 @@ const sendState = { info: null };
 
 function buildShareText(info){
   const i = info || {};
-  const lines = ['[내비서 AI 시범 접수]', ''];
+  const lines = ['[딱콜 AI 시범 접수]', ''];
   lines.push('항목: ' + (i.item || '시범 접수'));
   lines.push('성함: ' + (i.name || '(미기재)'));
   lines.push('연락처: ' + (i.phone || '(미기재)'));
@@ -635,7 +635,7 @@ function openSendShare(info){
   $('#sendShare').onclick = async () => {
     const text = $('#sendText').value;
     if (navigator.share){
-      try{ await navigator.share({ title: '내비서 AI 시범 접수', text }); }catch(e){ /* 사용자가 취소 */ }
+      try{ await navigator.share({ title: '딱콜 AI 시범 접수', text }); }catch(e){ /* 사용자가 취소 */ }
     } else {
       toast('이 브라우저는 공유가 안 돼요. 복사해서 붙여넣어 주세요');
     }
@@ -721,7 +721,7 @@ function renderItems(cat = '전체'){
 
 /* ---------------- 통화 시연 ---------------- */
 const CALL_SCRIPT = [
-  { t: 600,  who: 'ai',   text: '내비서 AI입니다. 편하게 말씀하세요.' },
+  { t: 600,  who: 'ai',   text: '딱콜 AI입니다. 편하게 말씀하세요.' },
   { t: 2400, who: 'user', text: '여보세요? 감기약 좀 사다 주고, 우유도 한 통…' },
   { t: 4200, who: 'ai',   text: '네, 약국에서 감기약과 우유를 사다 드릴까요?' },
   { t: 6000, who: 'user', text: '그래, 문 앞에 놓아 줘.' },
