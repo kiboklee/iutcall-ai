@@ -899,3 +899,8 @@ b{font-weight:800}
 
 /* 체험 예시 안내 */
 .ok-demo{margin:12px 0 4px;padding:11px 13px;border-radius:12px;background:#eef1ec;border:1px dashed #cfd8d1;font-size:.72rem;line-height:1.65;color:var(--ink-2);text-align:center}
+
+/* ---------- 공공기관 무관 고지 ---------- */
+.public-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid #c3d3c9;color:var(--ink);font-weight:800;line-height:1.6;word-break:keep-all}
+.public-note b{color:var(--ink);font-weight:900}
+.legalview-body .public-note{font-size:.92rem;margin:10px 0 14px}
