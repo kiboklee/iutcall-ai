@@ -218,6 +218,11 @@ function closeVoice(){
   clearTimeout(state.voice.timer);
   clearTimeout(state.voice.watch);
   clearInterval(state.voice.typing);
+  /* 듣고 있는 중에 창을 닫으면 마이크도 함께 끈다 */
+  const rec = state.voice.rec;
+  state.voice.rec = null;
+  try { if (rec) rec.abort(); } catch (e) {}
+  micOffUi();
   $('#voiceFlow').classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -303,6 +308,7 @@ function listen(){
   };
 
   rec.onerror = ev => {
+    if (state.voice.rec !== rec) return;
     const code = (ev && ev.error) || '';
     state.voice.lastError = code;
     if (code === 'not-allowed' || code === 'service-not-allowed'){
@@ -316,6 +322,7 @@ function listen(){
   };
 
   rec.onend = () => {
+    if (state.voice.rec !== rec) return;
     clearTimeout(state.voice.watch);
     micOffUi();
     if (heard){ finishListen(heard); return; }
