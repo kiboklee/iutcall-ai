@@ -896,3 +896,6 @@ b{font-weight:800}
 .tabbar{grid-template-columns:repeat(6,1fr)}
 .tab span{font-size:.6rem}
 .tab svg{width:21px;height:21px}
+
+/* 체험 예시 안내 */
+.ok-demo{margin:12px 0 4px;padding:11px 13px;border-radius:12px;background:#eef1ec;border:1px dashed #cfd8d1;font-size:.72rem;line-height:1.65;color:var(--ink-2);text-align:center}

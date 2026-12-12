@@ -551,6 +551,7 @@ function showSuccess({ icon = '✅', title, sub, rows = [], note = '', shareInfo
       ${rows.map(([k, v]) => `<div class="ok-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}
     </div>
     ${note ? `<p class="ok-note">${esc(note)}</p>` : ''}
+    <p class="ok-demo">이 화면은 앱 사용법을 보여 주는 <b>체험 예시</b>입니다. 실제 부탁은 <b>전화 010-3338-9730</b> 또는 <b>카카오톡 채널</b>로 받습니다.</p>
     ${shareInfo ? `<button class="btn-ghost wide" type="button" id="okShare" style="margin-bottom:10px">📤 시범 접수 — 카톡·문자로 보내기</button>` : ''}
     <button class="btn-primary wide" type="button" data-close>확인</button>
   `;
