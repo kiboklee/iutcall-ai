@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "내비서 AI — 말 한마디로 부르는 동네 이웃",
   "short_name": "내비서 AI",
-  "description": "전화 한 통, 말 한마디로 동네 이웃 도우미를 부르는 생활도움·안심대행·동행·이웃 대여 서비스",
+  "description": "전화·카톡 한 마디로 생활 도움과 동행을 부탁하고, 수상한 문자·링크는 앱 안에서 바로 검사하는 생활 안심 앱",
   "lang": "ko-KR",
   "dir": "ltr",
   "start_url": "./",
@@ -55,6 +56,29 @@
       "name": "동네 물건 대여",
       "short_name": "물건 대여",
       "url": "./?mode=rent"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/phone-01-홈.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "말 한마디로 부탁하는 홈 화면"
+    },
+    {
+      "src": "store/phone-02-사기감별.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "앱 안에서 바로 하는 사기 문자 검사"
+    },
+    {
+      "src": "store/phone-03-동행.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "산책·병원 동행 서비스"
     }
   ]
 }

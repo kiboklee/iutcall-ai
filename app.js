@@ -66,6 +66,7 @@ function toast(msg){
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove('show'), 2600);
 }
+window.__naebiToast = toast;
 
 function go(name){
   closeAllSheets();
@@ -781,7 +782,7 @@ function endCall(){
 function bind(){
   document.addEventListener('click', e => {
     const goEl = e.target.closest('[data-go]');
-    if (goEl){ go(goEl.dataset.go); return; }
+    if (goEl){ if (goEl.tagName === 'A') e.preventDefault(); go(goEl.dataset.go); return; }
 
     const sheetEl = e.target.closest('[data-sheet]');
     if (sheetEl){ openSheet(sheetEl.dataset.sheet); return; }

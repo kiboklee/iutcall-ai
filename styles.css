@@ -764,3 +764,135 @@ b{font-weight:800}
   .flow{top:22px;bottom:40px;height:auto;border-radius:34px;overflow-y:auto}
 }
 
+
+/* =========================================================
+   사기 감별 화면 (내비서 AI 안에 내장)
+   기준 폭 390px · 시니어 친화 큰 글씨/큰 버튼
+   ========================================================= */
+.scam-hero{margin:14px 18px 0;padding:16px 16px;border-radius:var(--r-md);background:linear-gradient(160deg,#0f7a5f,#0a5b46);color:#fff}
+.scam-hero b{display:block;font-size:.98rem;line-height:1.4}
+.scam-hero p{margin-top:6px;font-size:.76rem;line-height:1.6;color:#d8ece4}
+.scam-hero .scam-hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scam-hero .scam-hero-badges span{font-size:.66rem;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:#eaf6f1}
+
+.scam-card{margin:12px 18px 0;padding:16px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.scam-card > h3:first-child,.scam-h3{font-size:.9rem;margin:0 0 8px}
+.scam-h3{margin:22px 18px 8px;color:var(--ink);font-size:.9rem}
+
+.scam-field-label{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin-bottom:8px}
+#scamInput{width:100%;min-height:132px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fbfcfa;font:inherit;font-size:.86rem;line-height:1.6;color:var(--ink);resize:vertical}
+#scamInput:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
+.scam-live{margin:7px 0 0;font-size:.72rem;color:var(--ink-3)}
+.scam-input-actions{display:flex;gap:8px;margin-top:12px}
+.scam-btn{display:inline-flex;align-items:center;justify-content:center;flex:1;gap:6px;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:.84rem;font-weight:800;color:var(--ink);text-decoration:none}
+.scam-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.scam-btn.danger{background:var(--danger-soft);border-color:#f1c9c8;color:#9c2b28}
+.scam-privacy-line{display:flex;gap:7px;margin:11px 0 0;font-size:.72rem;line-height:1.6;color:var(--ink-2)}
+
+.scam-examples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 18px 0}
+.scam-ex{display:flex;align-items:center;gap:7px;min-height:52px;padding:0 11px;border-radius:13px;background:#fff;border:1.5px solid var(--line);text-align:left}
+.scam-ex:active{background:var(--brand-soft);border-color:var(--brand)}
+.scam-ex-no{font-size:.9rem;color:var(--brand);font-weight:900}
+.scam-ex-label{font-size:.78rem;font-weight:800;color:var(--ink);line-height:1.3}
+
+.scam-verdict{margin:14px 18px 0;padding:16px;border-radius:var(--r-md);border:1.5px solid var(--line);background:#fff}
+.scam-verdict.high{background:#fdf0ef;border-color:#f0c4c1}
+.scam-verdict.caution{background:#fff9ea;border-color:#f0dcae}
+.scam-verdict.info{background:#eef4f1;border-color:#cfe0d8}
+.scam-verdict-top{display:flex;align-items:center;gap:8px}
+.scam-level{font-size:.74rem;font-weight:900;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid currentColor}
+.scam-verdict.high .scam-level{color:#a92f2b}
+.scam-verdict.caution .scam-level{color:#8a5b06}
+.scam-verdict.info .scam-level{color:#2f6650}
+.scam-headline{margin:10px 0 0;font-size:.92rem;font-weight:900;line-height:1.45;color:var(--ink)}
+.scam-verdict-sub{margin:6px 0 0;font-size:.76rem;color:var(--ink-2)}
+.scam-scorebar{height:9px;margin-top:12px;border-radius:999px;background:#e6ebe5;overflow:hidden}
+.scam-scorebar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e9862b,#c93b38)}
+.scam-verdict.info .scam-scorebar span{background:linear-gradient(90deg,#7fb69f,#0f7a5f)}
+.scam-score-note{margin:8px 0 0;font-size:.7rem;color:var(--ink-3);line-height:1.5}
+.scam-notice{display:flex;gap:8px;margin:10px 18px 0;padding:12px 14px;border-radius:14px;background:var(--amber-soft);border:1px solid #f0dcae;font-size:.75rem;line-height:1.6;color:#6b4c07}
+
+.scam-hits{margin:16px 18px 0}
+.scam-hits h3{font-size:.84rem;margin-bottom:8px}
+.scam-hit{padding:13px 14px;margin-bottom:10px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:5px solid #cfd8d1}
+.scam-hit.high{border-left-color:var(--danger);background:#fffafa}
+.scam-hit.caution{border-left-color:var(--accent);background:#fffdf7}
+.scam-hit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scam-sev{font-size:.66rem;font-weight:900;padding:3px 8px;border-radius:999px;background:#eef1ec;color:var(--ink-2)}
+.scam-sev.high{background:#fdeceb;color:#a92f2b}
+.scam-sev.caution{background:#fdf1e2;color:#8a5b06}
+.scam-hit-title{font-size:.83rem;font-weight:900}
+.scam-hit-why{margin:7px 0 0;font-size:.75rem;line-height:1.6;color:var(--ink-2)}
+.scam-ev{margin:8px 0 0;padding-left:0;list-style:none}
+.scam-ev li{padding:8px 10px;margin-bottom:6px;border-radius:10px;background:#f6f8f5;font-size:.74rem;line-height:1.6;color:var(--ink-2)}
+.scam-ev li b{color:#a92f2b;background:#fdeceb;padding:0 3px;border-radius:4px}
+.scam-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.scam-chip{font-size:.66rem;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-2)}
+
+.scam-urls{margin:16px 18px 0}
+.scam-urls h3{font-size:.84rem;margin-bottom:8px}
+.scam-url-item{padding:12px 14px;margin-bottom:10px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.scam-url-raw{font-size:.76rem;font-weight:800;word-break:break-all;color:var(--ink)}
+.scam-url-host{margin-top:4px;font-size:.72rem;color:var(--ink-2);word-break:break-all}
+.scam-url-flags{margin:8px 0 0;padding-left:0;list-style:none}
+.scam-url-flags li{font-size:.73rem;line-height:1.6;color:var(--ink-2);margin-bottom:5px}
+.scam-url-ok{margin:8px 0 0;font-size:.74rem;color:var(--brand-2);font-weight:800}
+.scam-muted{margin:6px 0 0;font-size:.72rem;line-height:1.6;color:var(--ink-3)}
+
+.scam-hl{margin:14px 18px 0;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.scam-hl summary{font-size:.8rem;font-weight:900;cursor:pointer}
+.scam-hl-text{margin-top:9px;font-size:.78rem;line-height:1.8;white-space:pre-wrap;word-break:keep-all;color:var(--ink)}
+.scam-hh{background:#fbcdcb;color:#8f1f1c;border-radius:3px;padding:0 2px}
+.scam-hc{background:#fde6b8;color:#6b4c07;border-radius:3px;padding:0 2px}
+
+.scam-actions{display:flex;gap:8px;margin:14px 18px 0}
+.scam-inline-note{margin:12px 18px 0;font-size:.74rem;line-height:1.7;color:var(--ink-2)}
+.scam-inline-note a{color:var(--brand-2);font-weight:800;text-decoration:underline}
+
+.scam-emg{margin:14px 18px 0;padding:16px;border-radius:var(--r-md);background:#fdf0ef;border:1.5px solid #f0c4c1}
+.scam-emg b{display:block;font-size:.92rem;color:#8f1f1c}
+.scam-emg p{margin-top:6px;font-size:.76rem;line-height:1.6;color:var(--ink-2)}
+.scam-call-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.scam-call{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:#fff;border:1.5px solid #f0c4c1}
+.scam-call b{font-size:1.02rem;color:#a92f2b}
+.scam-call span{font-size:.66rem;font-weight:800;color:var(--ink-2);text-align:center;line-height:1.3}
+
+.scam-sit,.scam-type{margin:0 18px 9px;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.scam-sit summary,.scam-type summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:14px 14px;font-size:.82rem;font-weight:900;cursor:pointer;list-style:none}
+.scam-sit summary::-webkit-details-marker,.scam-type summary::-webkit-details-marker{display:none}
+.scam-sit summary small,.scam-type summary small{flex-basis:100%;font-size:.72rem;font-weight:600;color:var(--ink-3);line-height:1.5}
+.scam-sit[open] summary,.scam-type[open] summary{border-bottom:1px solid var(--line);background:#fafbf9}
+.scam-sit > *, .scam-type > *{padding:0 14px}
+.scam-type > h4{margin:14px 0 0;font-size:.78rem;color:var(--brand-2)}
+.scam-type > p{padding:0 14px}
+.scam-steps{margin:10px 0 12px;padding-left:20px !important;list-style:decimal}
+.scam-steps li{margin-bottom:8px;font-size:.76rem;line-height:1.6;color:var(--ink-2)}
+.scam-steps li b{display:block;color:var(--ink);font-size:.78rem}
+.scam-steps li span{display:block;margin-top:2px}
+.scam-baits,.scam-never{margin:8px 0 12px;padding-left:0 !important;list-style:none}
+.scam-baits li,.scam-never li{padding:8px 11px;margin-bottom:6px;border-radius:10px;font-size:.75rem;line-height:1.6}
+.scam-baits li{background:#fdf7ec;color:#6b4c07}
+.scam-never li{background:#fdf0ef;color:#8f1f1c}
+.scam-caution{margin:0 0 14px;padding:11px 13px !important;border-radius:12px;background:var(--amber-soft);font-size:.74rem;line-height:1.65;color:#6b4c07}
+.scam-principles{margin:0 18px}
+.scam-principles li{padding:12px 14px;margin-bottom:8px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.scam-principles li b{display:block;font-size:.82rem;color:var(--ink)}
+.scam-principles li span{display:block;margin-top:4px;font-size:.74rem;line-height:1.6;color:var(--ink-2)}
+
+.scam-contacts{margin:0 18px}
+.scam-contact{padding:12px 14px;margin-bottom:8px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.scam-contact div b{display:block;font-size:.8rem}
+.scam-contact div span{display:block;margin-top:3px;font-size:.72rem;line-height:1.55;color:var(--ink-2)}
+.scam-contact-btns{display:flex;gap:7px;margin-top:9px}
+.scam-contact-btns .scam-btn{min-height:42px;font-size:.76rem;flex:0 1 auto;padding:0 13px}
+
+.scam-legal{margin:18px 18px 26px;padding:15px 16px;border-radius:var(--r-md);background:#eef1ec;border:1px dashed #cfd8d1}
+.scam-legal b{font-size:.78rem}
+.scam-legal p{margin-top:6px;font-size:.72rem;line-height:1.7;color:var(--ink-2)}
+.scam-legal a{color:var(--brand-2);font-weight:800;text-decoration:underline}
+.scam-engine-line{margin:10px 18px 0;font-size:.7rem;line-height:1.6;color:var(--ink-3)}
+
+/* 탭 6개(사기 감별 추가) */
+.tabbar{grid-template-columns:repeat(6,1fr)}
+.tab span{font-size:.6rem}
+.tab svg{width:21px;height:21px}
